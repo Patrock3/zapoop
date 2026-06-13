@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>ZapOop</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <canvas id="storm-canvas" aria-hidden="true"></canvas>
+
+    <header class="hud">
+      <button id="settings-toggle" class="chrome-button" type="button">Mix</button>
+      <div class="score-panel">
+        <div class="score-label">Session</div>
+        <div id="score-value" class="score-value">0</div>
+      </div>
+      <div class="score-panel score-panel-right">
+        <div class="score-label">Best</div>
+        <div id="high-score-value" class="score-value">0</div>
+      </div>
+    </header>
+
+    <section class="playfield">
+      <div id="orb-aura" class="orb-aura"></div>
+      <button id="hold-orb" class="hold-orb" type="button" aria-label="Press and hold the orb">
+        <span class="orb-core"></span>
+        <span class="orb-caption">HOLD</span>
+      </button>
+      <p id="status-text" class="status-text">Press and hold to start the run.</p>
+      <div class="chaos-indicator">
+        <span>Chaos</span>
+        <div class="chaos-bar">
+          <div id="chaos-fill" class="chaos-fill"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <aside id="settings-panel" class="settings-panel" aria-hidden="true">
+    <div class="settings-card">
+      <div class="settings-header">
+        <h1>Sound Mix</h1>
+        <button id="settings-close" class="chrome-button" type="button">Close</button>
+      </div>
+
+      <section class="settings-section">
+        <label class="toggle-row">
+          <span>Motion chaos</span>
+          <input id="motion-enabled" type="checkbox">
+        </label>
+        <p class="settings-note">Shake during a run to trigger a short unstable surge.</p>
+      </section>
+
+      <section id="sound-settings" class="settings-section"></section>
+    </div>
+  </aside>
+
+  <template id="sound-row-template">
+    <article class="sound-row">
+      <div class="sound-row-header">
+        <label class="toggle-row">
+          <span class="sound-name"></span>
+          <input class="sound-enabled" type="checkbox">
+        </label>
+      </div>
+      <label>
+        <span>Volume</span>
+        <input class="sound-volume" type="range" min="0" max="1" step="0.01">
+      </label>
+      <label>
+        <span>Weight</span>
+        <input class="sound-weight" type="range" min="0" max="1" step="0.01">
+      </label>
+    </article>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
